@@ -5,6 +5,9 @@
 }
 body { background: #111713; }
 .topbar { background: #111713; border-bottom: 1px solid #354037; box-shadow: none; }
+.tracker-embedded .topbar { height: 64px; padding: 0 24px; justify-content: flex-end; }
+.tracker-embedded .topbar .brand { display: none; }
+.tracker-embedded .layout { padding-top: 28px; }
 .site-link, .journal-link, .text-button, .rules a, .source-panel a { color: #bbd59e; }
 .site-link { text-decoration: none; font-weight: 700; letter-spacing: 0; }
 .page-intro {

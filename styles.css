@@ -627,6 +627,8 @@ body {
 }
 .golf-rounds span, .golf-rounds p, .golf-message { color: var(--site-muted); }
 .golf-rounds li > strong { color: var(--site-accent); font-size: .9rem; }
+.main-content-embedded { height: calc(100dvh - 76px); padding: 0; overflow: hidden; }
+.pokemon-embed { display: block; width: 100%; height: calc(100dvh - 76px); border: 0; background: var(--site-bg); }
 
 button:focus-visible, a:focus-visible {
     outline: 2px solid var(--site-accent);
@@ -638,6 +640,8 @@ button:focus-visible, a:focus-visible {
     .nav-tabs { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; padding-bottom: .2rem; }
     .nav-tab { flex: 0 0 auto; white-space: nowrap; }
     .main-content { padding: 3rem 1rem; }
+    .main-content-embedded { height: calc(100dvh - 116px); padding: 0; }
+    .pokemon-embed { height: calc(100dvh - 116px); }
 }
 @media (max-width: 540px) {
     .skills-list, .book-list { grid-template-columns: 1fr; }
