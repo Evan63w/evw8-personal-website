@@ -59,7 +59,7 @@ const Golf = () => {
                 <strong>{rounds !== null && estimateHandicap(rounds) !== null ? estimateHandicap(rounds).toFixed(1) : '—'}</strong>
                 <p>{error ? 'Unable to calculate because rounds could not be loaded.' : rounds === null ? 'Loading rounds…' : estimateHandicap(rounds) === null ? 'At least 20 eligible rounds with differentials are needed for this estimate.' : 'Average of the lowest 8 differentials from the most recent 20 eligible rounds. Excludes inactive-season scores; GHIN adjustments and caps may change your official index.'}</p>
             </div>
-            <div className="info-section"><h2>Recent rounds</h2><p>Rounds are updated manually and are not connected to GHIN or 18Birdies.</p></div>
+            <div className="info-section"><h2>Recent rounds</h2></div>
             {error ? <p className="golf-error" role="alert">{error}</p> : rounds === null ? <p className="golf-message" role="status">Loading rounds…</p> : rounds.length === 0 ? <p className="golf-message">No rounds have been added yet.</p> :
                 <ul className="golf-rounds">{rounds.map((round, index) => <li key={index}><div><strong>{round.course}</strong><span>{round.date}</span></div><strong>{round.score} strokes{round.holes ? ` · ${round.holes} holes` : ''}{round.differential !== undefined ? ` · Differential ${round.differential.toFixed(1)}` : ''}</strong>{round.notes && <p>{round.notes}</p>}</li>)}</ul>}
         </div>
