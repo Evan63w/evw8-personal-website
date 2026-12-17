@@ -68,4 +68,3 @@ react-portal/
 
 ## TODO
 - Implement Node.js when adding connection to AWS
-- Add resume
