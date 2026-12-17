@@ -613,6 +613,10 @@ body {
 .img-pokemon:hover { transform: none; }
 
 .golf-rounds { gap: 0; }
+.handicap-summary { border-left: 2px solid var(--site-accent); padding-left: 1.25rem; margin-bottom: 3rem; }
+.handicap-summary h2 { color: var(--site-accent); font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; }
+.handicap-summary strong { display: block; font: 400 3rem/1.2 Georgia, 'Times New Roman', serif; margin: .4rem 0; }
+.handicap-summary p { color: var(--site-muted); font-size: .9rem; line-height: 1.6; max-width: 70ch; }
 .golf-rounds li {
     background: transparent;
     border: 0;

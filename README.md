@@ -40,11 +40,21 @@ The Golf tab reads [`golf-rounds.json`](golf-rounds.json), a public JSON array,
 and shows the newest dates first. Add rounds manually and publish the file to
 update the site. Each entry needs `course` (text), `date` (`YYYY-MM-DD`), and
 `score` (positive whole-number strokes). Optional fields are `holes` (9 or 18),
-`type` (`Home` or `Away`), and `notes` (text). For example:
+`differential` (the score differential shown by GHIN), `inactiveSeason` (true
+for an inactive-season score), and `notes` (text). For example:
 
 ```json
-[{"course": "Example Golf Course", "date": "2026-01-15", "score": 45, "holes": 9}]
+[{"course": "Example Golf Course", "date": "2026-01-15", "score": 45, "holes": 9, "differential": 29.1}]
 ```
+
+For same-day scores, keep the order shown in GHIN, newest first. The estimated
+handicap is the average of the lowest eight differentials among the latest 20
+eligible scores, rounded to one decimal and capped at 54. Inactive-season scores
+are excluded; if a recent eligible score lacks a differential or fewer than 20
+eligible scores are available, no estimate is shown. This is not an official
+Handicap Index: GHIN may apply caps, exceptional-score or committee adjustments.
+Use GHIN's displayed differentials for nine-hole scores rather than calculating
+them from nine-hole strokes.
 
 The list does not connect to GHIN, 18Birdies, or the separate Golf Rounds iPhone
 app. Anything added to this file will be public.
