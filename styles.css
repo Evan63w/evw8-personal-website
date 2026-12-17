@@ -346,6 +346,15 @@ img.img-dish {
     border-radius: 8px;
 }
 
+.golf-message { color: #b3b3b3; }
+.golf-error { color: #ffaaaa; }
+.golf-rounds { display: grid; gap: 1rem; list-style: none; }
+.golf-rounds li { background: #282828; border: 1px solid #333; border-radius: 8px; padding: 1rem; color: #fff; }
+.golf-rounds li > div { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.golf-rounds span, .golf-rounds p { color: #b3b3b3; }
+.golf-rounds li > strong { display: block; color: #75e49c; margin-top: .5rem; }
+.golf-rounds p { margin-top: .5rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+
 .book-list {
     list-style-type: disc;
     padding-left: 20px;

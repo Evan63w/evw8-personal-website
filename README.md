@@ -34,6 +34,21 @@ import tools and its browser data remain separate and available.
 Serve the site over HTTP as described above: the tracker loads its JSON and sprite
 index using `fetch`, which does not work reliably from a `file://` URL.
 
+## Golf rounds
+
+The Golf tab reads [`golf-rounds.json`](golf-rounds.json), a public JSON array,
+and shows the newest dates first. Add rounds manually and publish the file to
+update the site. Each entry needs `course` (text), `date` (`YYYY-MM-DD`), and
+`score` (positive whole-number strokes). Optional fields are `holes` (9 or 18),
+`type` (`Home` or `Away`), and `notes` (text). For example:
+
+```json
+[{"course": "Example Golf Course", "date": "2026-01-15", "score": 45, "holes": 9}]
+```
+
+The list does not connect to GHIN, 18Birdies, or the separate Golf Rounds iPhone
+app. Anything added to this file will be public.
+
 ## Project Structure
 
 ```

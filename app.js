@@ -1,4 +1,4 @@
-const { useState } = React;
+const { useEffect, useState } = React;
 
 //====================
 // About Me Page Component
@@ -17,8 +17,48 @@ const AboutMe = () => {
         </div>
     );
 };
-const UpcomingProject = () => <div className="page-content"><div className="content-wrapper"><h1 className="page-title">Upcoming Project</h1><div className="card"><div className="project-header"><h2>Pokemon Card Collection Price Tracker</h2><span className="status-badge">In Development</span></div><div className="info-section"><h3>Overview</h3><p>I will be using the TCGPlayer API, AWS Lambda/API Gateway, and AWS DynamoDB to build something that I've always wanted for myself - a way to track prices of my collection.</p></div><div className="info-section"><h3>Key Features</h3><ul className="features-list"><li>User Authentication</li><li>RESTful APIs</li><li>Price-over-time tracking</li><li>The ability to add/remove cards</li></ul></div><div className="info-section"><h3>Timeline</h3><p>Expected launch: Q2 2026. Stay tuned for updates as we progress through development and testing phases.</p></div></div></div></div>;
 const Resume = () => { const resumeUrl = "https://drive.google.com/uc?export=download&id=1botocWra60YxQvDDklT75ayXgrf5CntY"; return <div className="page-content"><div className="content-wrapper"><h1 className="page-title resume-title">Resume</h1><div className="card resume-card"><p className="resume-text">You can download my latest resume here:</p><a href={resumeUrl} target="_blank" rel="noopener noreferrer" className="download-button">Download Resume</a></div></div></div>; };
+const Golf = () => {
+    const [rounds, setRounds] = useState(null);
+    const [error, setError] = useState('');
+    useEffect(() => {
+        const controller = new AbortController();
+        async function loadRounds() {
+            try {
+                const response = await fetch('golf-rounds.json', { cache: 'no-store', signal: controller.signal });
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                const data = await response.json();
+                const validDate = value => {
+                    if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+                    const date = new Date(`${value}T00:00:00Z`);
+                    return !Number.isNaN(date.valueOf()) && date.toISOString().slice(0, 10) === value;
+                };
+                if (!Array.isArray(data) || data.some(round =>
+                    !round || typeof round.course !== 'string' || !round.course.trim() ||
+                    !validDate(round.date) ||
+                    !Number.isSafeInteger(round.score) || round.score < 1 ||
+                    (round.holes !== undefined && ![9, 18].includes(round.holes)) ||
+                    (round.type !== undefined && !['Home', 'Away'].includes(round.type)) ||
+                    (round.notes !== undefined && typeof round.notes !== 'string'))) {
+                    throw new Error('Invalid golf round data');
+                }
+                setRounds([...data].sort((a, b) => b.date.localeCompare(a.date)));
+            } catch (err) {
+                if (err.name !== 'AbortError') setError(`Could not load golf rounds: ${err.message}`);
+            }
+        }
+        loadRounds();
+        return () => controller.abort();
+    }, []);
+    return <div className="page-content"><div className="content-wrapper">
+        <h1 className="page-title">Golf</h1>
+        <div className="card">
+            <div className="info-section"><h2>Recent rounds</h2><p>Rounds are updated manually and are not connected to GHIN or 18Birdies.</p></div>
+            {error ? <p className="golf-error" role="alert">{error}</p> : rounds === null ? <p className="golf-message" role="status">Loading rounds…</p> : rounds.length === 0 ? <p className="golf-message">No rounds have been added yet.</p> :
+                <ul className="golf-rounds">{rounds.map((round, index) => <li key={index}><div><strong>{round.course}</strong><span>{round.date}</span></div><strong>{round.score} strokes{round.holes ? ` · ${round.holes} holes` : ''}{round.type ? ` · ${round.type}` : ''}</strong>{round.notes && <p>{round.notes}</p>}</li>)}</ul>}
+        </div>
+    </div></div>;
+};
 const Random = () => {
  const tournaments = [
  {id:1,name:'2026 Grand Challenge IV',date:'Jan 8, 2026',placement:'940/1385',notes:"This was rough, I used a choice specs flutter mane and didn't really know how to use any other win condition"},
@@ -33,7 +73,7 @@ const Random = () => {
 };
 const App = () => {
  const [activeTab,setActiveTab] = useState('about');
- return <div className="app"><nav className="navbar"><div className="nav-container"><div className="logo">Evan Waite</div><div className="nav-tabs"><button className={`nav-tab ${activeTab==='about'?'active':''}`} onClick={()=>setActiveTab('about')}>About Me</button><button className={`nav-tab ${activeTab==='resume'?'active':''}`} onClick={()=>setActiveTab('resume')}>Resume</button><button className={`nav-tab ${activeTab==='random'?'active':''}`} onClick={()=>setActiveTab('random')}>Random</button><button className={`nav-tab ${activeTab==='project'?'active':''}`} onClick={()=>setActiveTab('project')}>Upcoming Project</button><a className="nav-tab" href="vgc/">Pokemon Tournaments</a></div></div></nav><main className="main-content">{activeTab==='about'&&<AboutMe/>}{activeTab==='resume'&&<Resume/>}{activeTab==='random'&&<Random/>}{activeTab==='project'&&<UpcomingProject/>}</main></div>;
+ return <div className="app"><nav className="navbar"><div className="nav-container"><div className="logo">Evan Waite</div><div className="nav-tabs"><button className={`nav-tab ${activeTab==='about'?'active':''}`} onClick={()=>setActiveTab('about')}>About Me</button><button className={`nav-tab ${activeTab==='resume'?'active':''}`} onClick={()=>setActiveTab('resume')}>Resume</button><button className={`nav-tab ${activeTab==='random'?'active':''}`} onClick={()=>setActiveTab('random')}>Random</button><button className={`nav-tab ${activeTab==='golf'?'active':''}`} onClick={()=>setActiveTab('golf')}>Golf</button><a className="nav-tab" href="vgc/">Pokemon Tournaments</a></div></div></nav><main className="main-content">{activeTab==='about'&&<AboutMe/>}{activeTab==='resume'&&<Resume/>}{activeTab==='random'&&<Random/>}{activeTab==='golf'&&<Golf/>}</main></div>;
 };
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(<App />);
