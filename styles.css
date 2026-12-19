@@ -521,7 +521,7 @@ body {
     vertical-align: .12em;
 }
 
-.nav-tabs { gap: .2rem; }
+.nav-tabs { gap: .2rem; flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; min-width: 0; }
 .nav-tab {
     border-radius: 4px;
     padding: .7rem .85rem;

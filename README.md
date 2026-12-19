@@ -34,6 +34,19 @@ import tools and its browser data remain separate and available.
 Serve the site over HTTP as described above: the tracker loads its JSON and sprite
 index using `fetch`, which does not work reliably from a `file://` URL.
 
+## Pokemon Event Locator
+
+The Pokemon Event Locator tab searches for nearby League Challenges and Cups.
+It defaults to VGC events within 25 miles of Seattle over the next 90 days; change
+the game, coordinates, country, dates, event types, or radius in the form. The
+optional location button asks the browser for permission.
+
+The browser fetches events directly from [Pokedata](https://pokedata.ovh/), sending
+the selected country and game but not the search coordinates. Only events in that
+country are searched. Results may be incomplete or out of date; check the official
+listing before traveling. No backend is needed, but the feed must remain available
+and allow cross-origin requests. Serve the site over HTTP for the module to load.
+
 ## Golf rounds
 
 The Golf tab reads [`golf-rounds.json`](golf-rounds.json), a public JSON array,
