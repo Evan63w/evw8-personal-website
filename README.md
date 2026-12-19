@@ -19,6 +19,9 @@ Or simply open `index.html` in your browser (though a local server is recommende
 The Contact Me tab links to GitHub, LinkedIn, and email. These details are public
 when the website is published.
 
+The Projects tab highlights selected repositories. Edit the `projects` list in
+`app.js` to update its descriptions and links.
+
 ## VGC tracker
 
 The VGC Tracker is available from the navigation bar. Its initial results come from
