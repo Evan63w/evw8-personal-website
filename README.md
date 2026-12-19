@@ -16,6 +16,9 @@ python3 -m http.server 8000
 
 Or simply open `index.html` in your browser (though a local server is recommended to avoid CORS issues).
 
+The Contact Me tab links to GitHub, LinkedIn, and email. These details are public
+when the website is published.
+
 ## VGC tracker
 
 The VGC Tracker is available from the navigation bar. Its initial results come from
